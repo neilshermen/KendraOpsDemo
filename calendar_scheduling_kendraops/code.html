@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KendraOps | Calendar &amp; Scheduling</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fef9f2; /* surface-bright */
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "surface-container-highest": "#e6e2db",
+                        "surface-container-high": "#ece7e1",
+                        "on-tertiary-fixed-variant": "#8e1214",
+                        "inverse-primary": "#ffb95f",
+                        "surface-bright": "#fef9f2",
+                        "outline-variant": "#d8c3ad",
+                        "tertiary-container": "#ff9389",
+                        "surface-container-low": "#f8f3ec",
+                        "on-background": "#1d1c18",
+                        "surface-dim": "#ded9d3",
+                        "surface": "#fef9f2",
+                        "on-secondary-fixed-variant": "#3e3c8f",
+                        "on-primary-fixed-variant": "#653e00",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#b02d29",
+                        "surface-tint": "#855300",
+                        "secondary": "#5654a8",
+                        "surface-variant": "#e6e2db",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb4ac",
+                        "inverse-on-surface": "#f5f0e9",
+                        "on-primary-container": "#613b00",
+                        "on-primary-fixed": "#2a1700",
+                        "primary-fixed": "#ffddb8",
+                        "on-tertiary-container": "#8a0d12",
+                        "on-secondary-container": "#393689",
+                        "outline": "#867461",
+                        "on-secondary-fixed": "#100563",
+                        "on-primary": "#ffffff",
+                        "background": "#fef9f2",
+                        "surface-container": "#f2ede6",
+                        "on-surface": "#1d1c18",
+                        "on-surface-variant": "#534434",
+                        "secondary-container": "#a7a5ff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdad6",
+                        "primary-container": "#f59e0b",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#ffb95f",
+                        "on-tertiary-fixed": "#410002",
+                        "inverse-surface": "#32302c",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#e2dfff",
+                        "primary": "#855300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin": "32px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "xl": "40px",
+                        "max_width": "1440px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Manrope"],
+                        "body-lg": ["Inter"],
+                        "button": ["Inter"],
+                        "h1": ["Manrope"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "button": ["15px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="flex min-h-screen font-body-md bg-background text-on-surface">
+<!-- SideNavBar (Authority: JSON & Style Guidance) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-indigo-950 dark:bg-slate-950 shadow-xl flex flex-col py-6 z-50 border-r border-white/10 font-manrope text-sm font-medium">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="hub" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-white leading-none">KendraOps</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 mt-1">Operations Portal</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors active:opacity-80 duration-100" href="../owner_dashboard_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-amber-400 bg-white/5 border-l-4 border-amber-500 hover:bg-white/10 transition-colors active:opacity-80 duration-100" href="../calendar_scheduling_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="calendar_today" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span>Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors active:opacity-80 duration-100" href="../walk_in_queue_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="reorder">reorder</span>
+<span>Walk-In Queue</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors active:opacity-80 duration-100" href="../customer_booking_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Customers</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors active:opacity-80 duration-100" href="../staff_management_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span>Staff</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors active:opacity-80 duration-100" href="../inventory_management_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors active:opacity-80 duration-100" href="../analytics_insights_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</a>
+</nav>
+<div class="mt-auto px-6 pt-6 border-t border-white/10">
+<div class="flex items-center gap-3 px-2 py-3 rounded-lg bg-white/5">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-white/20" data-alt="Professional headshot of a business manager in a crisp shirt, warm studio lighting, modern minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlPlqKEzWgalWdamAk2nedCpTRHDDlEPJkyNXnG1vFsspWBRxxmUfa8CMK1XomMD9nLJ7sodIkN9MhF42Isyu69DGAB1AVcp61mr2G-FlhVd8feKTxKhIrRSpDAcYGjTxTQ7T389UjJfttVLobAyzcq7AECzplS4FpeifTCSEUvidoX16ip9O_yp2dXqXbrftC35jMNla3qNvq5GlAEL3ImgkOcMOMPO-ef1Ev9mjcaY9Niuw1ITuhGB3swWjPkxOWSccTW0VPhLhT"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-white truncate">Arjun Mehta</p>
+<p class="text-[10px] text-slate-400 truncate">Store Manager</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar (Authority: JSON) -->
+<header class="flex justify-between items-center h-16 px-6 w-full sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-neutral-200 dark:border-slate-800 shadow-sm font-manrope text-sm font-medium">
+<div class="flex items-center gap-6 flex-1">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 py-2 focus:ring-2 focus:ring-primary-container text-sm" placeholder="Search appointments, customers..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-orange-50 transition-all text-slate-500 hover:text-amber-600">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-orange-50 transition-all text-slate-500 hover:text-amber-600">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-orange-50 transition-all text-slate-500 hover:text-amber-600">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+</header>
+<!-- Canvas Content -->
+<div class="p-lg md:p-xl flex-1 max-w-7xl mx-auto w-full">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-lg gap-lg">
+<div>
+<h2 class="font-h2 text-h2 text-on-surface flex items-center gap-3">
+                        Operations Schedule
+                        <span class="px-3 py-1 bg-primary-container/20 text-primary font-label-caps text-[10px] rounded-full uppercase tracking-tighter">Live Updates</span>
+</h2>
+<p class="text-on-surface-variant font-body-md mt-1">Managing 14 appointments for Today, Oct 24th</p>
+</div>
+<div class="flex items-center gap-sm bg-white p-1 rounded-xl shadow-sm border border-outline-variant">
+<button class="px-4 py-2 text-sm font-semibold rounded-lg bg-primary text-white shadow-md">Day</button>
+<button class="px-4 py-2 text-sm font-medium text-on-surface-variant rounded-lg hover:bg-surface-container transition-colors">Week</button>
+<button class="px-4 py-2 text-sm font-medium text-on-surface-variant rounded-lg hover:bg-surface-container transition-colors">Month</button>
+</div>
+</div>
+<!-- Dashboard Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Main Calendar Canvas (Staff Columns) -->
+<div class="col-span-12 lg:col-span-9 bg-white rounded-xl shadow-sm border border-outline-variant overflow-hidden flex flex-col min-h-[700px]">
+<!-- Column Headers -->
+<div class="grid grid-cols-7 border-b border-outline-variant">
+<div class="p-4 border-r border-outline-variant bg-surface-container-low w-20 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400" data-icon="schedule">schedule</span>
+</div>
+<div class="col-span-6 grid grid-cols-4">
+<div class="p-4 border-r border-outline-variant text-center">
+<p class="font-label-caps text-on-surface-variant mb-1">STAFF</p>
+<p class="font-bold text-on-surface">Priya S.</p>
+</div>
+<div class="p-4 border-r border-outline-variant text-center">
+<p class="font-label-caps text-on-surface-variant mb-1">STAFF</p>
+<p class="font-bold text-on-surface">Rohan K.</p>
+</div>
+<div class="p-4 border-r border-outline-variant text-center">
+<p class="font-label-caps text-on-surface-variant mb-1">STAFF</p>
+<p class="font-bold text-on-surface">Ananya V.</p>
+</div>
+<div class="p-4 text-center">
+<p class="font-label-caps text-on-surface-variant mb-1">STAFF</p>
+<p class="font-bold text-on-surface">Vikram R.</p>
+</div>
+</div>
+</div>
+<!-- Scrollable Calendar Body -->
+<div class="flex-1 overflow-y-auto relative">
+<!-- Time Grid Background -->
+<div class="absolute inset-0 grid grid-cols-7 pointer-events-none">
+<div class="border-r border-outline-variant bg-surface-container-lowest"></div>
+<div class="col-span-6 grid grid-cols-4">
+<div class="border-r border-outline-variant"></div>
+<div class="border-r border-outline-variant"></div>
+<div class="border-r border-outline-variant"></div>
+<div></div>
+</div>
+</div>
+<!-- Rows (9 AM to 6 PM) -->
+<div class="relative">
+<!-- Time Slot Row 9:00 -->
+<div class="grid grid-cols-7 h-24 border-b border-outline-variant/30">
+<div class="w-20 flex justify-center pt-2 text-[11px] font-bold text-on-surface-variant">09:00</div>
+<div class="col-span-6 grid grid-cols-4 relative">
+<!-- Appointment Block -->
+<div class="absolute top-2 left-2 right-2 h-20 bg-indigo-50 border-l-4 border-secondary rounded p-2 shadow-sm cursor-pointer hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-tight">Consultation</span>
+<span class="material-symbols-outlined text-xs text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="text-xs font-bold text-indigo-950 mt-1">Rajesh Kumar</p>
+<p class="text-[10px] text-slate-500">60 mins</p>
+</div>
+</div>
+</div>
+<!-- Time Slot Row 10:00 -->
+<div class="grid grid-cols-7 h-24 border-b border-outline-variant/30">
+<div class="w-20 flex justify-center pt-2 text-[11px] font-bold text-on-surface-variant">10:00</div>
+<div class="col-span-6 grid grid-cols-4 relative">
+<!-- Appointment Block -->
+<div class="absolute top-2 left-2 right-2 h-32 bg-orange-50 border-l-4 border-primary rounded p-2 shadow-sm z-10">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-primary uppercase tracking-tight">Full Service</span>
+<span class="material-symbols-outlined text-xs text-primary" data-icon="pending" style="font-variation-settings: 'FILL' 1;">pending</span>
+</div>
+<p class="text-xs font-bold text-indigo-950 mt-1">Sunita Sharma</p>
+<p class="text-[10px] text-slate-500">90 mins</p>
+</div>
+<!-- Conflict Detected Block -->
+<div class="col-start-2 absolute top-4 left-2 right-2 h-16 bg-error-container/20 border-2 border-dashed border-error rounded p-2 flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-error text-lg" data-icon="warning">warning</span>
+<p class="text-[10px] font-bold text-error uppercase">Conflict Detected</p>
+</div>
+</div>
+</div>
+<!-- Time Slot Row 11:00 -->
+<div class="grid grid-cols-7 h-24 border-b border-outline-variant/30">
+<div class="w-20 flex justify-center pt-2 text-[11px] font-bold text-on-surface-variant">11:00</div>
+<div class="col-span-6 grid grid-cols-4 relative">
+<!-- Appointment Block -->
+<div class="col-start-3 absolute top-0 left-2 right-2 h-20 bg-teal-50 border-l-4 border-teal-600 rounded p-2 shadow-sm">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-teal-700 uppercase tracking-tight">Maintenance</span>
+<span class="material-symbols-outlined text-xs text-teal-700" data-icon="sync">sync</span>
+</div>
+<p class="text-xs font-bold text-teal-950 mt-1">Amit Patel</p>
+<p class="text-[10px] text-teal-700/70">45 mins</p>
+</div>
+</div>
+</div>
+<!-- Time Slot Row 12:00 -->
+<div class="grid grid-cols-7 h-24 border-b border-outline-variant/30">
+<div class="w-20 flex justify-center pt-2 text-[11px] font-bold text-on-surface-variant">12:00</div>
+<div class="col-span-6 grid grid-cols-4 relative">
+<div class="col-start-4 absolute top-2 left-2 right-2 h-20 bg-indigo-50 border-l-4 border-secondary rounded p-2 shadow-sm">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-tight">Follow-up</span>
+</div>
+<p class="text-xs font-bold text-indigo-950 mt-1">Meera Iyer</p>
+<p class="text-[10px] text-slate-500">30 mins</p>
+</div>
+</div>
+</div>
+<!-- Current Time Indicator -->
+<div class="absolute w-full top-[220px] z-20 pointer-events-none">
+<div class="flex items-center">
+<div class="bg-error text-white text-[9px] font-bold px-1.5 py-0.5 rounded ml-16">10:45 AM</div>
+<div class="flex-1 h-0.5 bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-error -ml-1"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar / Operational Context -->
+<div class="col-span-12 lg:col-span-3 space-y-gutter">
+<!-- Quick Stats Card -->
+<div class="bg-indigo-950 rounded-xl p-lg text-white shadow-xl relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-h3 text-h3 text-amber-400 mb-2">Today's Load</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-slate-300 text-sm">Total Bookings</span>
+<span class="text-xl font-bold">24</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-amber-500 h-full w-[72%]"></div>
+</div>
+<div class="grid grid-cols-2 gap-sm pt-2">
+<div class="bg-white/5 rounded-lg p-3 border border-white/10">
+<p class="text-[10px] text-slate-400 uppercase">Confirmed</p>
+<p class="text-lg font-bold">18</p>
+</div>
+<div class="bg-white/5 rounded-lg p-3 border border-white/10">
+<p class="text-[10px] text-slate-400 uppercase">Pending</p>
+<p class="text-lg font-bold text-amber-400">6</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Background Pattern -->
+<div class="absolute -bottom-10 -right-10 opacity-10">
+<span class="material-symbols-outlined text-[160px]" data-icon="grid_view">grid_view</span>
+</div>
+</div>
+<!-- Staff Availability List -->
+<div class="bg-white rounded-xl shadow-sm border border-outline-variant p-lg">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-h3 text-body-lg font-bold text-on-surface">Staff Status</h3>
+<button class="text-primary text-xs font-bold hover:underline">View All</button>
+</div>
+<div class="space-y-md">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Staff Member" class="w-10 h-10 rounded-full object-cover" data-alt="Close-up portrait of a professional woman in business casual attire, soft natural window light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrVS_oIPAU_f0a1CoRJMd5RAsl9sthCjLfFQ9mIN1dWp6dTb7hTWuepJ1CNT7yhvqrXzq-GgQ4__ASp6Vr5lDilP_p9Fr8uCTZNLzWCKOY74m-s0RXRsixc2bwTJ71tfeASPBuEZjgNdJgGI22dQ0U33kftzQkfDaQz-Tv3iWC8L0xsUdcV-0JdGUwSxlTzJuKfMcqSAFg2gPpgmIJ50z_YZOR0n4oBH7x3rBAab3jX_Cohujquh5IMSr03p1ZViXNDVI0NCRF5Tfj"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface leading-none">Priya Sharma</p>
+<p class="text-[10px] text-green-600 font-medium">In Session</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="more_vert">more_vert</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Staff Member" class="w-10 h-10 rounded-full object-cover" data-alt="Headshot of a confident young man in a modern office environment, professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVC3mCisGHEiE5d2DAgrd0PLyv0W_sJdTDYiln4MCgxN67d1LkfYLDdr_3ZV1y4bXKKzjJkGoeS-NGJO5EejfV-FFVKyyhSw1v_LU2yWXao-XqixPHaJ8Nckf6Ttv2Me5RqhQkRd9KEUAz_u1POoHlZmRLRdUPHp1G4OfRy9mBEwQfi-jfOdEdGZRgKavJtZaWajhPx3gUCUYM6ZrJ7N3R4qUSbjlFjrNu7fRKNAstHKbrUMxRn0I6pCQo51myF6JGLQkir3txg0Le"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-amber-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface leading-none">Rohan Kapoor</p>
+<p class="text-[10px] text-amber-600 font-medium">On Break (15m)</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="more_vert">more_vert</span>
+</div>
+<div class="flex items-center gap-3 opacity-60">
+<div class="relative">
+<img alt="Staff Member" class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a young professional woman, artistic lighting, minimal background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvvZodejCjck70a466hKVdKO_8oXX8nnj8o4CJjyry7ZH3cbwjjXPVbzatXc3afQUzwQ5Urk-3PYu5q1Rta8Iw_K-UhovSpKYynArXEKS69noK_BfwgKnO_ZUicmyIWSjZFCbBpWF3Dg9W8eFqmYIj-lkxrmXM5deIb33D-0cEUWiTbt3a-JxNyB9ybPsrsUzH2d6fnXxtGIMo5rtZQJp4tNKFyeye_Rk-hotyI7q8eafaMJVXAqXrxNAUFsE1P1ClD8QaoO7a7pZj"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-slate-300 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface leading-none">Ananya V.</p>
+<p class="text-[10px] text-slate-500 font-medium">Starts 1:00 PM</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+</div>
+<!-- Upcoming Waitlist -->
+<div class="bg-surface-container-low rounded-xl p-lg border border-outline-variant/50">
+<div class="flex items-center gap-2 mb-md text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-sm" data-icon="hourglass_empty">hourglass_empty</span>
+<h3 class="font-bold text-sm uppercase tracking-wider">Walk-In Queue</h3>
+</div>
+<div class="space-y-sm">
+<div class="bg-white p-3 rounded-lg shadow-sm flex justify-between items-center border border-outline-variant/30">
+<div>
+<p class="text-xs font-bold text-on-surface">Karan Singh</p>
+<p class="text-[10px] text-slate-500">Wait: 12m</p>
+</div>
+<button class="p-2 hover:bg-orange-50 rounded-full text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="bg-white p-3 rounded-lg shadow-sm flex justify-between items-center border border-outline-variant/30">
+<div>
+<p class="text-xs font-bold text-on-surface">Leila Mirza</p>
+<p class="text-[10px] text-slate-500">Wait: 25m</p>
+</div>
+<button class="p-2 hover:bg-orange-50 rounded-full text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB: Create New Appointment (Authority: Design System Policy) -->
+<button class="fixed bottom-margin right-margin w-16 h-16 bg-primary rounded-full shadow-2xl flex items-center justify-center text-white hover:scale-105 transition-transform z-50">
+<span class="material-symbols-outlined text-2xl" data-icon="add" style="font-variation-settings: 'wght' 600;">add</span>
+</button>
+</body></html>

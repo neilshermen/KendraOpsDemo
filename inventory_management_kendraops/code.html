@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventory Management | KendraOps</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "surface-container-highest": "#e6e2db",
+                        "surface-container-high": "#ece7e1",
+                        "on-tertiary-fixed-variant": "#8e1214",
+                        "inverse-primary": "#ffb95f",
+                        "surface-bright": "#fef9f2",
+                        "outline-variant": "#d8c3ad",
+                        "tertiary-container": "#ff9389",
+                        "surface-container-low": "#f8f3ec",
+                        "on-background": "#1d1c18",
+                        "surface-dim": "#ded9d3",
+                        "surface": "#fef9f2",
+                        "on-secondary-fixed-variant": "#3e3c8f",
+                        "on-primary-fixed-variant": "#653e00",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#b02d29",
+                        "surface-tint": "#855300",
+                        "secondary": "#5654a8",
+                        "surface-variant": "#e6e2db",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb4ac",
+                        "inverse-on-surface": "#f5f0e9",
+                        "on-primary-container": "#613b00",
+                        "on-primary-fixed": "#2a1700",
+                        "primary-fixed": "#ffddb8",
+                        "on-tertiary-container": "#8a0d12",
+                        "on-secondary-container": "#393689",
+                        "outline": "#867461",
+                        "on-secondary-fixed": "#100563",
+                        "on-primary": "#ffffff",
+                        "background": "#fef9f2",
+                        "surface-container": "#f2ede6",
+                        "on-surface": "#1d1c18",
+                        "on-surface-variant": "#534434",
+                        "secondary-container": "#a7a5ff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdad6",
+                        "primary-container": "#f59e0b",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#ffb95f",
+                        "on-tertiary-fixed": "#410002",
+                        "inverse-surface": "#32302c",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#e2dfff",
+                        "primary": "#855300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin": "32px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "xl": "40px",
+                        "max_width": "1440px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Manrope"],
+                        "body-lg": ["Inter"],
+                        "button": ["Inter"],
+                        "h1": ["Manrope"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "button": ["15px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fef9f2;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="bg-indigo-950 h-screen w-64 fixed left-0 top-0 border-r border-white/10 shadow-xl z-50">
+<div class="flex flex-col h-full py-6">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">inventory</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-white leading-tight">KendraOps</h1>
+<p class="text-[10px] text-amber-400 font-bold tracking-widest uppercase">Operations Portal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors font-manrope text-sm font-medium" href="../owner_dashboard_kendraops/code.html">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors font-manrope text-sm font-medium" href="../calendar_scheduling_kendraops/code.html">
+<span class="material-symbols-outlined">calendar_today</span>
+                    Calendar
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors font-manrope text-sm font-medium" href="../walk_in_queue_kendraops/code.html">
+<span class="material-symbols-outlined">reorder</span>
+                    Walk-In Queue
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors font-manrope text-sm font-medium" href="../customer_booking_kendraops/code.html">
+<span class="material-symbols-outlined">group</span>
+                    Customers
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors font-manrope text-sm font-medium" href="../staff_management_kendraops/code.html">
+<span class="material-symbols-outlined">badge</span>
+                    Staff
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-amber-400 bg-white/5 border-l-4 border-amber-500 font-manrope text-sm font-medium" href="../inventory_management_kendraops/code.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                    Inventory
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors font-manrope text-sm font-medium" href="../analytics_insights_kendraops/code.html">
+<span class="material-symbols-outlined">analytics</span>
+                    Analytics
+                </a>
+</nav>
+<div class="px-4 mt-auto">
+<div class="bg-white/5 rounded-xl p-4 border border-white/10">
+<p class="text-xs text-slate-400 mb-2">Storage Capacity</p>
+<div class="w-full bg-indigo-900 rounded-full h-1.5 mb-2">
+<div class="bg-amber-500 h-1.5 rounded-full" style="width: 78%"></div>
+</div>
+<p class="text-[10px] text-slate-300 font-medium">78% Full • 2,490 SKUs</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-white sticky top-0 z-40 border-b border-neutral-200 shadow-sm px-6 h-16 flex justify-between items-center w-full">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-amber-500/20 placeholder-slate-400" placeholder="Search SKUs, categories, or batches..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="relative text-slate-500 hover:text-amber-600 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute -top-1 -right-1 w-4 h-4 bg-tertiary text-white text-[10px] flex items-center justify-center rounded-full border-2 border-white">3</span>
+</button>
+<button class="text-slate-500 hover:text-amber-600 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-slate-500 hover:text-amber-600 transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-neutral-200"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-indigo-950">Rajesh Kumar</p>
+<p class="text-[10px] text-slate-500 font-medium">Ops Manager</p>
+</div>
+<img class="w-10 h-10 rounded-full border-2 border-amber-100 object-cover" data-alt="professional portrait of a middle-aged male operations manager in business casual attire with a warm neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXCdjvASvujRPtS9Bn3xLjJ6xflxQLd2q4Sp8HaKlI1G0zRGpoBGyKYgGud2KbwCL0LF6qg6JRo4tDmVMQyXamCzoIOvzcbqpjdVwiXtMbaxkEpGHerrowZjD5QqrpyCAjJpCeUduc_C8cJoo0UbqTO7AEQZXGUjg6rL8wJqnfHUMRUHWetiG7Ys1jQHbWtHNr80p9-ejOq135WpuFQm6KBCkha4-_z2JqxnmaCIaykbGmQ1CWPaWwKyI_csFdRXAFEIrBeJuYTrNy"/>
+</div>
+</div>
+</header>
+<div class="p-8">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-h2 text-h2 text-indigo-950 mb-1">Inventory Management</h2>
+<p class="text-body-md text-on-surface-variant">Oversee stock levels, distribution trends, and procurement schedules.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-white border border-outline px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-bold text-indigo-950 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Export Report
+                    </button>
+<button class="bg-primary-container text-white px-5 py-2 rounded-lg flex items-center gap-2 text-sm font-bold shadow-md hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-lg">add</span>
+                        Add New SKU
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Low Stock Alert Panel (Critical Stock) -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<div class="bg-white p-6 rounded-xl border border-neutral-200 shadow-sm">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-h3 text-h3 text-indigo-950">Critical Stock</h3>
+<span class="bg-tertiary-fixed-dim text-on-tertiary-fixed-variant px-2 py-1 rounded text-[10px] font-bold">12 ACTION ITEMS</span>
+</div>
+<div class="space-y-4">
+<!-- Alert Card 1 -->
+<div class="flex items-center gap-4 p-4 rounded-lg bg-red-50 border border-red-100">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="industrial grade stainless steel valves and plumbing components organized in a warehouse setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-zGdoPVi6_WzkLFyIx21vy1Go5Bs2VKdoTthPMrflxKsbLMYL9e7blmZqoK3A_16dPAq1S-0MZjk09lkPRCgeI2nTF9xx5uMppVbwIGonQ1nvqMC7bqkqOBUY6ge23NvLOwfLJ5FcI0te7VW7ue5slcuDFdMc_6jsiGxR7s1cQiiJ6_rsKnu6Tbs3ur3sbadVTCRzlNTEGIbud2PQ2xJA5xukrGqfHKIopRqBglo34eAw91yMuZNNf-nkkiw-gV4pp9H4p5yQ_YUH"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-red-900">Brass Valve XL-200</p>
+<p class="text-xs text-red-700">Stock: 2 units • Reorder at 15</p>
+</div>
+<button class="bg-white p-2 rounded-md border border-red-200 text-red-600 hover:bg-red-600 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+</button>
+</div>
+<!-- Alert Card 2 -->
+<div class="flex items-center gap-4 p-4 rounded-lg bg-red-50 border border-red-100">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="close up of mechanical gear parts and circular saw blades resting on a workshop workbench" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXQg4-2lVd2B0a0eyBgcKlECBHfHA0Qoy0YXg6SEDE7GQjl6qF1M6nLIQkTquemZ90LZYKXi6NWsjXbHpY909nnlJB8kxpodyQZnkXtF-wf09GJfEiTVmBMG8FL2KSHG7Aj-VWkL37Q0jQPylKhRcj5wt0dln01XiwRdyNAWwmCw1cQskJ8m2e5x4r5ZFGpNJjbybHxQIBpraaMl1i5z3xwFpipewO-1xI1G0VjTuSejaYfBYbz2u4eZ1Br6oveEJd04g0WntJaRHu"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-red-900">Grinding Disk 4.5"</p>
+<p class="text-xs text-red-700">Stock: 5 units • Reorder at 40</p>
+</div>
+<button class="bg-white p-2 rounded-md border border-red-200 text-red-600 hover:bg-red-600 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+</button>
+</div>
+<!-- Alert Card 3 -->
+<div class="flex items-center gap-4 p-4 rounded-lg bg-orange-50 border border-orange-100">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 text-orange-800 flex items-center justify-center bg-orange-100">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-orange-900">M12 Hex Bolts (Zinc)</p>
+<p class="text-xs text-orange-700">Stock: 120 units • Reorder at 500</p>
+</div>
+<button class="bg-white p-2 rounded-md border border-orange-200 text-orange-600 hover:bg-orange-600 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">shopping_cart</span>
+</button>
+</div>
+</div>
+<button class="w-full mt-6 py-3 text-indigo-950 font-bold text-sm border-t border-neutral-100 hover:text-amber-600 transition-colors flex items-center justify-center gap-2">
+                            View All Alerts
+                            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+<!-- Warehouse Metrics -->
+<div class="bg-indigo-950 p-6 rounded-xl shadow-xl text-white">
+<h3 class="font-h3 text-lg mb-4">Quick Stats</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white/5 p-4 rounded-lg">
+<p class="text-white/60 text-xs mb-1">Total Value</p>
+<p class="text-xl font-bold">₹1.2M</p>
+<p class="text-[10px] text-green-400">↑ 4% vs last month</p>
+</div>
+<div class="bg-white/5 p-4 rounded-lg">
+<p class="text-white/60 text-xs mb-1">Turnover Rate</p>
+<p class="text-xl font-bold">4.2x</p>
+<p class="text-[10px] text-amber-400">Target: 5.0x</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content: Usage Trends & SKU List -->
+<div class="col-span-12 lg:col-span-8 space-y-gutter">
+<!-- Usage Trends Bar Chart -->
+<div class="bg-white p-6 rounded-xl border border-neutral-200 shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="font-h3 text-h3 text-indigo-950">Usage Trends</h3>
+<p class="text-sm text-slate-500">Inventory consumption per category (Monthly)</p>
+</div>
+<select class="bg-slate-50 border-none rounded-lg text-sm font-medium py-1.5 focus:ring-2 focus:ring-amber-500/20">
+<option>Last 6 Months</option>
+<option>Last Year</option>
+</select>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 px-4">
+<!-- Saffron, Indigo, Teal, Terracotta Palette -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-secondary-container/20 rounded-t-lg relative group-hover:bg-secondary-container/30 transition-colors" style="height: 60%">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-indigo-950 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">₹240k Consumed</div>
+<div class="absolute bottom-0 w-full bg-secondary rounded-t-lg" style="height: 100%"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 mt-3">HVAC</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-primary-container/20 rounded-t-lg relative group-hover:bg-primary-container/30 transition-colors" style="height: 85%">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-indigo-950 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">₹380k Consumed</div>
+<div class="absolute bottom-0 w-full bg-primary-container rounded-t-lg" style="height: 100%"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 mt-3">ELECTRICAL</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-teal-500/20 rounded-t-lg relative group-hover:bg-teal-500/30 transition-colors" style="height: 45%">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-indigo-950 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">₹190k Consumed</div>
+<div class="absolute bottom-0 w-full bg-teal-600 rounded-t-lg" style="height: 100%"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 mt-3">PLUMBING</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-tertiary/20 rounded-t-lg relative group-hover:bg-tertiary/30 transition-colors" style="height: 70%">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-indigo-950 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">₹310k Consumed</div>
+<div class="absolute bottom-0 w-full bg-tertiary rounded-t-lg" style="height: 100%"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 mt-3">HARDWARE</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-amber-500/20 rounded-t-lg relative group-hover:bg-amber-500/30 transition-colors" style="height: 30%">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-indigo-950 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">₹110k Consumed</div>
+<div class="absolute bottom-0 w-full bg-amber-500 rounded-t-lg" style="height: 100%"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 mt-3">SAFETY</span>
+</div>
+</div>
+</div>
+<!-- SKU List Table-style Cards -->
+<div class="bg-white rounded-xl border border-neutral-200 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-neutral-100 flex justify-between items-center">
+<h3 class="font-h3 text-h3 text-indigo-950">Inventory Ledger</h3>
+<div class="flex gap-2">
+<button class="p-2 text-slate-400 hover:text-indigo-950 transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-indigo-950 transition-colors">
+<span class="material-symbols-outlined">sort</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50">
+<tr>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest">SKU Details</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Category</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest text-center">Status</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest text-right">Available</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest text-right">Unit Price</th>
+<th class="px-6 py-3"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-neutral-100">
+<tr class="hover:bg-orange-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-slate-100 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="assorted industrial metal components like nuts, bolts, and screws organized in plastic bins" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADG8yLr9ZboG_ny09jeX35UEbe6EHb4-HsjtwlkuGWBjAU7R7rWGEDcPM0g1HShU4N8oofNZtXOqXBr3vohcV082FvQwVsGsQElcXVcMlS4LMmlRSyMyWMQhQZHi9zSTxyWyqz752njD4y5b_jBqU_cyN7N2vREHKJDshYDy2cB8CRY_ZtT9r_4okg6mCYqk3GIbf7tX5V-SF8D98XzuVCW2VoUYDcDJtFsoK_OEMp1XwavInRXxtLata6EfmaUWrIEqOg5BmVa1Zk"/>
+</div>
+<div>
+<p class="text-sm font-bold text-indigo-950">Copper Wiring 2.5mm</p>
+<p class="text-[10px] text-slate-400">SKU: KO-EL-1022</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-slate-600">Electrical</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-[10px] font-bold">IN STOCK</span>
+</td>
+<td class="px-6 py-4 text-right text-sm font-bold text-indigo-950">1,240m</td>
+<td class="px-6 py-4 text-right text-sm font-medium text-slate-600">₹85.00</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-amber-500"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-orange-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-slate-100 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional modern air conditioning unit exterior casing with metallic finish in a studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlpOwU-FtMJsJtBxTh4qHxSShy06u62uCqTp9nTajd6CNKeBMefrn9G9U2NBY0jOvbd6VGGhfbpppqs-QO8blos9y97Sn0u-DT8jTd-42c2cPzT1d8bJas-8j2Vowbkq1RuupvufBrHHFu6qs-Mbc9htaRwaN2fp5rtyc2dxyVEKJ7TXphDfeql-wHzCbd1JC3GSL3O6ow-QcjxOGFR7R4O52fa42i3UxY7gcNz6D1YHMSJy0VPKxtyNKV9iGOIx8W0da3k_7NwNVf"/>
+</div>
+<div>
+<p class="text-sm font-bold text-indigo-950">Inverter AC Board</p>
+<p class="text-[10px] text-slate-400">SKU: KO-HV-4491</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-slate-600">HVAC</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full text-[10px] font-bold">REORDERING</span>
+</td>
+<td class="px-6 py-4 text-right text-sm font-bold text-indigo-950">14 pcs</td>
+<td class="px-6 py-4 text-right text-sm font-medium text-slate-600">₹4,200.00</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-amber-500"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-orange-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-slate-100 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="stack of new plumbing pvc pipes and metal joints in a construction supply warehouse" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPUOH4tF3LDPODffaAyOYIQgnq5uOVFyHg-U0FwfEA2GVbf-9Z935pKzzrSmrzKu9vl_PGqOTaE4ywT9QXuZ9w0VOZM_Rb_QOO_MeC9JMMwnKAuCJdRbFCyiZjuNemW3piD9P9SIp3ptjYQ1kgtq3IrAi8VeyrS9RDksn3ja9Dh17iClkGV5PfSzFm9XUuNHpNJ63VMJ2miClOHTgVUYVDHEsgdWlR8fYq7w-AMS79kt1Tn2EFN8jS8cGNsEI1FvMpe7zBvIoW9vTk"/>
+</div>
+<div>
+<p class="text-sm font-bold text-indigo-950">PVC Pipe 2" (Set 5)</p>
+<p class="text-[10px] text-slate-400">SKU: KO-PL-8832</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-slate-600">Plumbing</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-[10px] font-bold">IN STOCK</span>
+</td>
+<td class="px-6 py-4 text-right text-sm font-bold text-indigo-950">88 sets</td>
+<td class="px-6 py-4 text-right text-sm font-medium text-slate-600">₹650.00</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-amber-500"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-orange-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-slate-100 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="overhead view of high visibility safety vests and orange hard hats organized for construction workers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBscjDoR58gYg8h17Ufk4nBeY3HekoLsRhvR4q3dYkeyH8BIDoRzcWoQZfVjqEoOANahdbkUjqkZIQnX-PrPei6C5RChh0HRs5YPkWsdK6_zibCac9ikEcvE6NzpopvEP3jSHGRg_VlYH7bm2N-4-N7qC3cl78jFVugYxPJjjXi7lsk49PPODQEpc-bv9xGA0hAUgbibVGjLcWZw-WK3t3KNGNGl8lUb89aEGrDSmmNiPX6XBzjipXKPCeX_Waiv_xmD0XYU5n0g5qR"/>
+</div>
+<div>
+<p class="text-sm font-bold text-indigo-950">HEPA Filters (V2)</p>
+<p class="text-[10px] text-slate-400">SKU: KO-HV-2200</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-slate-600">HVAC</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-red-100 text-red-700 px-2 py-0.5 rounded-full text-[10px] font-bold">OUT OF STOCK</span>
+</td>
+<td class="px-6 py-4 text-right text-sm font-bold text-indigo-950">0 pcs</td>
+<td class="px-6 py-4 text-right text-sm font-medium text-slate-600">₹1,150.00</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-amber-500"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-slate-50 flex items-center justify-between">
+<p class="text-[10px] font-medium text-slate-500">Showing 1-10 of 2,490 items</p>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-neutral-200 bg-white hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-amber-500 bg-amber-50 text-amber-600 font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-neutral-200 bg-white text-xs hover:bg-slate-50 transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-neutral-200 bg-white text-xs hover:bg-slate-50 transition-colors">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-neutral-200 bg-white hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for Quick Actions (Restricted to Inventory Context) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-indigo-950 text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform z-50 group">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">barcode_scanner</span>
+<span class="absolute right-full mr-4 bg-white px-3 py-1 rounded-lg text-indigo-950 text-sm font-bold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-neutral-200">Quick Scan SKU</span>
+</button>
+</body></html>

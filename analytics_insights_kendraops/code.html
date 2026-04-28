@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KendraOps | Analytics &amp; Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Manrope:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#c3c0ff",
+                    "surface-container-highest": "#e6e2db",
+                    "surface-container-high": "#ece7e1",
+                    "on-tertiary-fixed-variant": "#8e1214",
+                    "inverse-primary": "#ffb95f",
+                    "surface-bright": "#fef9f2",
+                    "outline-variant": "#d8c3ad",
+                    "tertiary-container": "#ff9389",
+                    "surface-container-low": "#f8f3ec",
+                    "on-background": "#1d1c18",
+                    "surface-dim": "#ded9d3",
+                    "surface": "#fef9f2",
+                    "on-secondary-fixed-variant": "#3e3c8f",
+                    "on-primary-fixed-variant": "#653e00",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#b02d29",
+                    "surface-tint": "#855300",
+                    "secondary": "#5654a8",
+                    "surface-variant": "#e6e2db",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb4ac",
+                    "inverse-on-surface": "#f5f0e9",
+                    "on-primary-container": "#613b00",
+                    "on-primary-fixed": "#2a1700",
+                    "primary-fixed": "#ffddb8",
+                    "on-tertiary-container": "#8a0d12",
+                    "on-secondary-container": "#393689",
+                    "outline": "#867461",
+                    "on-secondary-fixed": "#100563",
+                    "on-primary": "#ffffff",
+                    "background": "#fef9f2",
+                    "surface-container": "#f2ede6",
+                    "on-surface": "#1d1c18",
+                    "on-surface-variant": "#534434",
+                    "secondary-container": "#a7a5ff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffdad6",
+                    "primary-container": "#f59e0b",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#ffb95f",
+                    "on-tertiary-fixed": "#410002",
+                    "inverse-surface": "#32302c",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#e2dfff",
+                    "primary": "#855300"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "margin": "32px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "gutter": "24px",
+                    "xl": "40px",
+                    "max_width": "1440px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "h3": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h2": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "button": ["Inter"],
+                    "h1": ["Manrope"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "button": ["15px", {"lineHeight": "1", "fontWeight": "600"}],
+                    "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fef9f2;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-indigo-950 dark:bg-slate-950 shadow-xl border-r border-white/10 flex flex-col py-6 z-50">
+<div class="px-6 mb-8 flex flex-col gap-1">
+<span class="text-lg font-bold text-white font-h3">KendraOps</span>
+<span class="text-[10px] uppercase tracking-widest text-amber-500/80 font-bold">Operations Portal</span>
+</div>
+<nav class="flex-1 flex flex-col">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-100" href="../owner_dashboard_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-manrope text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-100" href="../calendar_scheduling_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-manrope text-sm font-medium">Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-100" href="../walk_in_queue_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="reorder">reorder</span>
+<span class="font-manrope text-sm font-medium">Walk-In Queue</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-100" href="../customer_booking_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-manrope text-sm font-medium">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-100" href="../staff_management_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span class="font-manrope text-sm font-medium">Staff</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-100" href="../inventory_management_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-manrope text-sm font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-amber-400 bg-white/5 border-l-4 border-amber-500 font-manrope text-sm font-bold" href="../analytics_insights_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span>Analytics</span>
+</a>
+</nav>
+<div class="mt-auto px-6">
+<div class="p-4 bg-white/5 rounded-xl border border-white/10">
+<p class="text-xs text-slate-400 mb-2">System Status</p>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-xs font-medium text-white">Live Operations</span>
+</div>
+</div>
+</div>
+</aside>
+<main class="ml-64 min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 px-6 w-full sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-neutral-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-4">
+<h1 class="font-h3 text-indigo-950">Analytics &amp; Insights</h1>
+<div class="hidden md:flex bg-surface-container rounded-full px-4 py-1.5 border border-outline-variant/30">
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-body-sm w-48 py-0" placeholder="Search reports..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="text-slate-500 hover:text-amber-600 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-500 hover:text-amber-600 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="text-slate-500 hover:text-amber-600 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<div class="h-8 w-px bg-neutral-200"></div>
+<div class="flex items-center gap-3">
+<img alt="User profile" class="w-10 h-10 rounded-full object-cover border-2 border-amber-100" data-alt="Professional portrait of a male business executive in a dark blue suit with a clean office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQxSk24L25Drak1o8_MlykSWEOSYPE4ASYEE7p6dBU7gv2VGSLEDFB4zFw7xYql4uFNvGVQK_V2AVfA8AE9ZFIZimI715JEcZ_5yPJ-PHiH3R-FZc_B9dFLV_2FPYx_YFF-N_RDBKuiVnUAK1jjz1CKUOC9iRlgOXvSVOKE4L4kszc87-DkVmSs3fg4HKxzGX_0KKvENmzKQXZoo_wXQfmb-mpuGwWafn_y9XMa9sZ9ps9GYX4JHUsl-KrwqrPUnvQbsneUQc07FxV"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-lg md:p-xl max-w-7xl mx-auto">
+<!-- Quick Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-xl">
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-neutral-100 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-label-caps text-on-surface-variant">TOTAL REVENUE</span>
+<span class="text-green-600 text-xs font-bold flex items-center">+12.5% <span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span></span>
+</div>
+<span class="text-h2 text-indigo-950">₹4,82,900</span>
+<div class="w-full bg-surface-container rounded-full h-1 mt-2">
+<div class="bg-primary h-1 rounded-full w-3/4"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-neutral-100 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-label-caps text-on-surface-variant">ACTIVE CUSTOMERS</span>
+<span class="text-amber-600 text-xs font-bold flex items-center">+4.2% <span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span></span>
+</div>
+<span class="text-h2 text-indigo-950">1,284</span>
+<div class="w-full bg-surface-container rounded-full h-1 mt-2">
+<div class="bg-secondary h-1 rounded-full w-1/2"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-neutral-100 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-label-caps text-on-surface-variant">REPEAT RATE</span>
+<span class="text-tertiary text-xs font-bold flex items-center">-1.8% <span class="material-symbols-outlined text-sm" data-icon="trending_down">trending_down</span></span>
+</div>
+<span class="text-h2 text-indigo-950">64.2%</span>
+<div class="w-full bg-surface-container rounded-full h-1 mt-2">
+<div class="bg-tertiary h-1 rounded-full w-2/3"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-neutral-100 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-label-caps text-on-surface-variant">STAFF UTILIZATION</span>
+<span class="text-green-600 text-xs font-bold flex items-center">+8.1% <span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span></span>
+</div>
+<span class="text-h2 text-indigo-950">88.5%</span>
+<div class="w-full bg-surface-container rounded-full h-1 mt-2">
+<div class="bg-primary-container h-1 rounded-full w-[88%]"></div>
+</div>
+</div>
+</div>
+<!-- Bento Layout Main Sections -->
+<div class="bento-grid">
+<!-- Revenue Trends (Main Large Card) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-sm border border-neutral-100 p-lg overflow-hidden flex flex-col">
+<div class="flex justify-between items-center mb-lg">
+<div>
+<h3 class="text-h3 text-indigo-950">Revenue Trends</h3>
+<p class="text-body-sm text-on-surface-variant">Monthly performance vs. forecast</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant text-button rounded-lg hover:bg-outline-variant/20 transition-colors">Weekly</button>
+<button class="px-4 py-2 bg-primary text-white text-button rounded-lg">Monthly</button>
+</div>
+</div>
+<div class="h-64 relative mt-auto flex items-end justify-between gap-4 px-4">
+<!-- Simulated Chart -->
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[40%] group relative">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-indigo-950 text-white text-[10px] px-2 py-1 rounded">₹32k</div>
+</div>
+<div class="flex-1 bg-primary/30 rounded-t-lg h-[55%] group relative"></div>
+<div class="flex-1 bg-primary/40 rounded-t-lg h-[45%] group relative"></div>
+<div class="flex-1 bg-primary/50 rounded-t-lg h-[70%] group relative"></div>
+<div class="flex-1 bg-primary/60 rounded-t-lg h-[60%] group relative"></div>
+<div class="flex-1 bg-primary/70 rounded-t-lg h-[85%] group relative"></div>
+<div class="flex-1 bg-primary h-[100%] group relative"></div>
+<div class="flex-1 bg-surface-container rounded-t-lg h-[40%] border-t-2 border-dashed border-primary-fixed"></div>
+</div>
+<div class="flex justify-between px-4 mt-4 text-label-caps text-on-surface-variant">
+<span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span><span>JUL</span><span>AUG</span>
+</div>
+</div>
+<!-- Customer Engagement Metrics -->
+<div class="col-span-12 lg:col-span-4 bg-secondary-container/20 rounded-xl border border-secondary-fixed-dim/50 p-lg flex flex-col gap-lg">
+<h3 class="text-h3 text-indigo-950">Customer Loyalty</h3>
+<div class="space-y-6">
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<span class="text-body-md font-semibold text-indigo-900">Retention Rate</span>
+<span class="text-h3">72%</span>
+</div>
+<div class="w-full h-3 bg-white/50 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[72%]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<span class="text-body-md font-semibold text-indigo-900">Repeat Bookings</span>
+<span class="text-h3">48%</span>
+</div>
+<div class="w-full h-3 bg-white/50 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[48%]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<span class="text-body-md font-semibold text-indigo-900">Satisfaction Score</span>
+<span class="text-h3">4.8/5</span>
+</div>
+<div class="flex gap-1 text-amber-500">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star_half" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+</div>
+</div>
+<div class="mt-auto p-4 bg-white/60 backdrop-blur rounded-lg border border-secondary-fixed-dim">
+<p class="text-body-sm italic text-secondary font-medium">"Retention is up by 4% this month due to the new loyalty program launch."</p>
+</div>
+</div>
+<!-- Top Performing Services (Horizontal Grid) -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-lowest rounded-xl shadow-sm border border-neutral-100 p-lg">
+<h3 class="text-h3 text-indigo-950 mb-lg">Top Services</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3 hover:bg-surface-container rounded-lg transition-colors">
+<div class="w-12 h-12 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="spa">spa</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-indigo-950">Ayurvedic Massage</p>
+<p class="text-xs text-on-surface-variant">342 bookings this month</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-indigo-950">₹1,71,000</p>
+<p class="text-[10px] text-green-600 font-bold">+18%</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 hover:bg-surface-container rounded-lg transition-colors">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="content_cut">content_cut</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-indigo-950">Premium Haircut</p>
+<p class="text-xs text-on-surface-variant">215 bookings this month</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-indigo-950">₹86,000</p>
+<p class="text-[10px] text-green-600 font-bold">+5%</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 hover:bg-surface-container rounded-lg transition-colors">
+<div class="w-12 h-12 rounded-lg bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="face">face</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-indigo-950">Deep Cleanse Facial</p>
+<p class="text-xs text-on-surface-variant">156 bookings this month</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-indigo-950">₹62,400</p>
+<p class="text-[10px] text-tertiary font-bold">-2%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Staff Utilization Insights -->
+<div class="col-span-12 lg:col-span-7 bg-indigo-950 rounded-xl p-lg relative overflow-hidden group">
+<!-- Pattern Overlay -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 0.5px, transparent 0.5px); background-size: 16px 16px;"></div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="flex justify-between items-start mb-lg">
+<div>
+<h3 class="text-h3 text-white">Staff Productivity</h3>
+<p class="text-body-sm text-slate-400">Resource allocation vs. demand peak</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-bold border border-green-500/30">Optimized</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+<div class="bg-white/10 p-4 rounded-xl border border-white/5">
+<p class="text-xs text-slate-400 mb-1">Morning Shift</p>
+<p class="text-xl font-bold text-white">92%</p>
+</div>
+<div class="bg-white/10 p-4 rounded-xl border border-white/5">
+<p class="text-xs text-slate-400 mb-1">Afternoon Shift</p>
+<p class="text-xl font-bold text-white">78%</p>
+</div>
+<div class="bg-white/10 p-4 rounded-xl border border-white/5">
+<p class="text-xs text-slate-400 mb-1">Evening Shift</p>
+<p class="text-xl font-bold text-white">94%</p>
+</div>
+<div class="bg-white/10 p-4 rounded-xl border border-white/5">
+<p class="text-xs text-slate-400 mb-1">Overtime Avg</p>
+<p class="text-xl font-bold text-white">1.2h</p>
+</div>
+</div>
+<div class="mt-xl grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-amber-500/50">
+<img class="w-full h-full object-cover" data-alt="Portrait of a professional Indian woman working in a high-end corporate setting with warm soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9Lo60X_dcDVAj-lvDZHjvPrAOEHMSAec7zVMphl7R44Qz5a5YyTa5QvPlBDb028LK_merih5xpvgKZ6o0IzEqlVem7_msoCv65RhsW2rX7XFCcwNhYmwFaqxo9TCi1Y_n-m2gimzDMTBRuGtZOVDuO-7DLw-7QpIaWOTgOGwoeuXbhvNxAotzKGZfknGWISIm4vsNnZnMTWrQ6eHb6qiINXZu6khHUMTmjYrYuoL3ATpVDDDCZLSPYL0RPbTygUuF9XLMmP4pKGIl"/>
+</div>
+<div>
+<p class="text-sm font-bold text-white">Amrita Singh</p>
+<p class="text-xs text-amber-400">Top Performer • 98% CSAT</p>
+</div>
+</div>
+<div class="flex items-center justify-end">
+<button class="text-button text-white flex items-center gap-2 bg-white/5 px-4 py-2 rounded-lg hover:bg-white/10 transition-all">
+                                    Full Staff Report <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Action Bar -->
+<div class="mt-xl flex justify-between items-center bg-surface-container-low p-md rounded-xl border border-outline-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-600" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-body-sm font-semibold">AI Insight:</span>
+<span class="text-body-sm text-on-surface-variant">Predicted 15% surge in 'Ayurvedic Treatments' for the upcoming Diwali weekend. Consider increasing inventory.</span>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline text-button rounded-lg text-on-surface hover:bg-surface-container transition-colors">Export CSV</button>
+<button class="px-6 py-2 bg-primary text-white text-button rounded-lg shadow-md hover:opacity-90 transition-opacity">Download PDF Report</button>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="w-14 h-14 bg-indigo-950 text-amber-500 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95 border-2 border-amber-500/30">
+<span class="material-symbols-outlined text-3xl" data-icon="chat_bubble" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+</button>
+</div>
+</body></html>

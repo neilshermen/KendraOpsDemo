@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#c3c0ff",
+                    "surface-container-highest": "#e6e2db",
+                    "surface-container-high": "#ece7e1",
+                    "on-tertiary-fixed-variant": "#8e1214",
+                    "inverse-primary": "#ffb95f",
+                    "surface-bright": "#fef9f2",
+                    "outline-variant": "#d8c3ad",
+                    "tertiary-container": "#ff9389",
+                    "surface-container-low": "#f8f3ec",
+                    "on-background": "#1d1c18",
+                    "surface-dim": "#ded9d3",
+                    "surface": "#fef9f2",
+                    "on-secondary-fixed-variant": "#3e3c8f",
+                    "on-primary-fixed-variant": "#653e00",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#b02d29",
+                    "surface-tint": "#855300",
+                    "secondary": "#5654a8",
+                    "surface-variant": "#e6e2db",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb4ac",
+                    "inverse-on-surface": "#f5f0e9",
+                    "on-primary-container": "#613b00",
+                    "on-primary-fixed": "#2a1700",
+                    "primary-fixed": "#ffddb8",
+                    "on-tertiary-container": "#8a0d12",
+                    "on-secondary-container": "#393689",
+                    "outline": "#867461",
+                    "on-secondary-fixed": "#100563",
+                    "on-primary": "#ffffff",
+                    "background": "#fef9f2",
+                    "surface-container": "#f2ede6",
+                    "on-surface": "#1d1c18",
+                    "on-surface-variant": "#534434",
+                    "secondary-container": "#a7a5ff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffdad6",
+                    "primary-container": "#f59e0b",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#ffb95f",
+                    "on-tertiary-fixed": "#410002",
+                    "inverse-surface": "#32302c",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#e2dfff",
+                    "primary": "#855300"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "margin": "32px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "gutter": "24px",
+                    "xl": "40px",
+                    "max_width": "1440px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "h3": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h2": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "button": ["Inter"],
+                    "h1": ["Manrope"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "button": ["15px", {"lineHeight": "1", "fontWeight": "600"}],
+                    "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-indigo-950 dark:bg-slate-950 shadow-xl border-r border-white/10 z-50 flex flex-col py-6">
+<div class="px-6 mb-8">
+<h1 class="text-lg font-bold text-white font-h3">KendraOps</h1>
+<p class="text-slate-400 text-xs font-label-caps">Operations Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors font-manrope text-sm font-medium" href="../owner_dashboard_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors font-manrope text-sm font-medium" href="../calendar_scheduling_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+                Calendar
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors font-manrope text-sm font-medium" href="../walk_in_queue_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="reorder">reorder</span>
+                Walk-In Queue
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors font-manrope text-sm font-medium" href="../customer_booking_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Customers
+            </a>
+<!-- Active State: Staff -->
+<a class="flex items-center gap-3 px-4 py-3 text-amber-400 bg-white/5 border-l-4 border-amber-500 font-manrope text-sm font-bold" href="../staff_management_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="badge" style="font-variation-settings: 'FILL' 1;">badge</span>
+                Staff
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors font-manrope text-sm font-medium" href="../inventory_management_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors font-manrope text-sm font-medium" href="../analytics_insights_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Analytics
+            </a>
+</nav>
+<div class="px-6 mt-auto pt-6 border-t border-white/10">
+<div class="flex items-center gap-3">
+<img alt="KendraOps Business Logo" class="w-10 h-10 rounded-full object-cover border-2 border-amber-500" data-alt="Professional portrait of a male business manager in a clean corporate setting with soft ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9aapU9m3Igad6GuWQM5PQTUs10Db1b4QlxEiO-1suWzrJiyXrYewMfG6Kob2l56vhES2WBfR3ZQ8OMUuo3eE9_GcTAVyQpBTHm1Rxb0yd5ATkmlmT7TPEjEQS49uBKcak1pHUo8SztJ3hNbt6F_aoPkvge9VNejOqnDfgb_sopzuajF0N4NWuq7VpV88wkG9ZFr8fU8EoWI7Dzl5GZP795M-EYCrZuC39H45pWrcztRHg4N9783HyZdPPQ8odYvOrrtryjJounsDF"/>
+<div class="overflow-hidden">
+<p class="text-white text-sm font-bold truncate">Arjun Mehta</p>
+<p class="text-slate-400 text-[10px] uppercase tracking-wider">Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pl-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-6 w-full sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-neutral-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-black text-indigo-950 dark:text-white tracking-tight font-h2">Staff Management</h2>
+<div class="h-6 w-px bg-neutral-200 mx-2"></div>
+<div class="flex items-center bg-surface-container-low rounded-lg px-3 py-1.5 border border-outline-variant">
+<span class="material-symbols-outlined text-outline text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-body-sm w-64 placeholder:text-outline-variant" placeholder="Search staff or skill..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-orange-50 hover:text-amber-600 transition-all rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-orange-50 hover:text-amber-600 transition-all rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-orange-50 hover:text-amber-600 transition-all rounded-full">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="bg-primary-container text-white px-4 py-2 rounded-lg font-button flex items-center gap-2 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                    Onboard Staff
+                </button>
+</div>
+</header>
+<div class="p-margin space-y-gutter">
+<!-- Bento Grid - Key Metrics & Alerts -->
+<section class="grid grid-cols-12 gap-gutter">
+<!-- Capacity Metric -->
+<div class="col-span-12 lg:col-span-4 bg-white p-lg rounded-xl shadow-sm border border-neutral-200 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-on-surface-variant font-label-caps uppercase tracking-widest text-xs">Today's Capacity</h3>
+<span class="material-symbols-outlined text-amber-500" data-icon="bolt">bolt</span>
+</div>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="text-h1 font-h1 text-indigo-950">84%</span>
+<span class="text-tertiary font-body-sm">+12% vs last week</span>
+</div>
+</div>
+<div class="mt-xl w-full bg-surface-container rounded-full h-2">
+<div class="bg-amber-500 h-2 rounded-full" style="width: 84%"></div>
+</div>
+<p class="mt-2 text-body-sm text-on-surface-variant">14/18 Specialists currently active</p>
+</div>
+<!-- Expertise Distribution -->
+<div class="col-span-12 lg:col-span-5 bg-white p-lg rounded-xl shadow-sm border border-neutral-200">
+<h3 class="text-on-surface-variant font-label-caps uppercase tracking-widest text-xs mb-4">Expertise Distribution</h3>
+<div class="flex flex-wrap gap-sm">
+<div class="flex-1 min-w-[120px] bg-secondary-container/20 p-md rounded-lg border border-secondary-container/30">
+<p class="text-xs font-bold text-secondary">Styling</p>
+<p class="text-xl font-h3 text-indigo-950">8 Specialists</p>
+</div>
+<div class="flex-1 min-w-[120px] bg-tertiary-container/20 p-md rounded-lg border border-tertiary-container/30">
+<p class="text-xs font-bold text-tertiary">Coloring</p>
+<p class="text-xl font-h3 text-indigo-950">5 Specialists</p>
+</div>
+<div class="flex-1 min-w-[120px] bg-primary-fixed/30 p-md rounded-lg border border-primary-fixed/50">
+<p class="text-xs font-bold text-primary">Treatment</p>
+<p class="text-xl font-h3 text-indigo-950">3 Specialists</p>
+</div>
+</div>
+</div>
+<!-- Availability Alerts -->
+<div class="col-span-12 lg:col-span-3 bg-tertiary-fixed p-lg rounded-xl shadow-sm border border-tertiary/10 relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-on-tertiary-container font-label-caps uppercase tracking-widest text-xs flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span>
+                            Availability Alerts
+                        </h3>
+<ul class="mt-4 space-y-3">
+<li class="flex items-center gap-3 text-body-sm text-on-tertiary-container">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+                                Priya R. on Leave (Sick)
+                            </li>
+<li class="flex items-center gap-3 text-body-sm text-on-tertiary-container">
+<div class="w-2 h-2 rounded-full bg-tertiary/50"></div>
+                                2 Unassigned Walk-ins
+                            </li>
+</ul>
+<button class="mt-6 text-on-tertiary-container font-bold text-xs underline decoration-tertiary underline-offset-4">Reassign Tasks</button>
+</div>
+<!-- Aesthetic Indian-inspired geometric pattern background -->
+<div class="absolute -right-4 -bottom-4 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]" data-icon="grid_view">grid_view</span>
+</div>
+</div>
+</section>
+<!-- Staff Roster Table -->
+<section class="bg-white rounded-xl shadow-sm border border-neutral-200 overflow-hidden">
+<div class="p-lg border-b border-neutral-100 flex justify-between items-center bg-surface-bright">
+<h3 class="font-h3 text-indigo-950">Active Roster</h3>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant rounded-lg text-sm hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant rounded-lg text-sm hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                            Export CSV
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container/50 text-on-surface-variant font-label-caps text-[11px] uppercase tracking-[0.1em]">
+<th class="px-lg py-4 border-b border-neutral-100">Staff Member</th>
+<th class="px-lg py-4 border-b border-neutral-100">Status</th>
+<th class="px-lg py-4 border-b border-neutral-100">Expertise</th>
+<th class="px-lg py-4 border-b border-neutral-100">Shift</th>
+<th class="px-lg py-4 border-b border-neutral-100">Daily Rev</th>
+<th class="px-lg py-4 border-b border-neutral-100 text-right">Performance</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-on-surface divide-y divide-neutral-100">
+<!-- Row 1 -->
+<tr class="hover:bg-fdf8f1/50 transition-colors cursor-pointer group">
+<td class="px-lg py-4">
+<div class="flex items-center gap-3">
+<img alt="Ananya Sharma" class="w-10 h-10 rounded-full object-cover" data-alt="Close-up portrait of a female professional with an warm expression in a brightly lit studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlFSesamW3oq-mL4oS00lafWgfVodNtgQ3IFRuUi2Cg52CxgnGoYqIRo9FC1EvHpmuUnJj0lbR6QRjUDyRPCoPnUlW2qL1vZOyTAB8jiOn2zfyV3ZvesIl60hcg09yBV1OFcZycfOHfU4NWU8tw9-NDIfF5tSkNxPY3VWr3AnMgoSGy1Tpxv026TbELlIv9fI9QqsUSQLY24kf1FtFCgdMJUmpaRSMoHLbhU2WoobaTY5eqILn0AUyzKBPjUaSVZqZQZ3RrA_ZUcxV"/>
+<div>
+<p class="font-bold text-indigo-950">Ananya Sharma</p>
+<p class="text-xs text-on-surface-variant">Senior Stylist</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-green-100 text-green-800 text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600"></span>
+                                        Available
+                                    </span>
+</td>
+<td class="px-lg py-4">
+<div class="flex gap-1.5">
+<span class="px-2 py-0.5 bg-secondary-fixed text-secondary text-[10px] font-bold rounded">STYLING</span>
+<span class="px-2 py-0.5 bg-tertiary-fixed text-tertiary text-[10px] font-bold rounded">COLORING</span>
+</div>
+</td>
+<td class="px-lg py-4 text-on-surface-variant italic">09:00 - 18:00</td>
+<td class="px-lg py-4 font-semibold">₹14,200</td>
+<td class="px-lg py-4 text-right">
+<div class="flex flex-col items-end gap-1">
+<span class="text-green-600 font-bold">4.9 ★</span>
+<div class="w-16 bg-neutral-100 h-1 rounded-full overflow-hidden">
+<div class="bg-green-500 h-full w-[95%]"></div>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-fdf8f1/50 transition-colors cursor-pointer group">
+<td class="px-lg py-4">
+<div class="flex items-center gap-3">
+<img alt="Rohan Gupta" class="w-10 h-10 rounded-full object-cover" data-alt="Professional portrait of a young man with a confident look in a minimalist creative workspace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfW2_kBYOybGmEhWbhosL8_qKuKHRNQK1gsbGOVYkWjgAb5dLswK5AQQxXmzqskx23O7Rg3VJNMD5oI_9XOUZnKO7QofaxCOtjTmWuIcgOBUJhYO9951p0_MciYnXzhQCrq5lj8pgIlnlM-_0-l_eqjtmEAPFPooedXpKaj3TkiZdZiYfk9PkZezKuf-pCc9AsK29UQpnre1ZDMeqd8CLudeP3BkLcsBH50DE5m1ktHWWL1BYB7bxh5krXO3dkdndDpe3oBE4vagHb"/>
+<div>
+<p class="font-bold text-indigo-950">Rohan Gupta</p>
+<p class="text-xs text-on-surface-variant">Color Specialist</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                                        In-Session
+                                    </span>
+</td>
+<td class="px-lg py-4">
+<div class="flex gap-1.5">
+<span class="px-2 py-0.5 bg-tertiary-fixed text-tertiary text-[10px] font-bold rounded">COLORING</span>
+</div>
+</td>
+<td class="px-lg py-4 text-on-surface-variant italic">11:00 - 20:00</td>
+<td class="px-lg py-4 font-semibold">₹18,500</td>
+<td class="px-lg py-4 text-right">
+<div class="flex flex-col items-end gap-1">
+<span class="text-green-600 font-bold">4.7 ★</span>
+<div class="w-16 bg-neutral-100 h-1 rounded-full overflow-hidden">
+<div class="bg-green-500 h-full w-[88%]"></div>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-fdf8f1/50 transition-colors cursor-pointer group">
+<td class="px-lg py-4">
+<div class="flex items-center gap-3">
+<img alt="Isha K." class="w-10 h-10 rounded-full object-cover" data-alt="Vibrant portrait of a woman in business casual attire with a warm smile and soft office background lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs9kbW1_mqTOgEMkQsvxq7U1tuqnZaQ7VeTkWkxY59ref83m10nJop_tNqji0eSFCsJMSgXN1OrXGIn0j3QDOt2Ywp_glORC_53h5GwLvWLFMDXeopr-XlAUXZFzaV1K8w4yMbo3rWpvPOTSRcY89wU_UsuhrZA4zWdVxwN-9EHN_Lbnnpx3Y_SNymNQRHXHoCYwOl4yzQyZZporAU0U9QrX4xGavXMRakn9W-w0nxhzXRAqAyGNS5vNmb_2Q7QgEFdWZGIyJCqJ2m"/>
+<div>
+<p class="font-bold text-indigo-950">Isha Kapoor</p>
+<p class="text-xs text-on-surface-variant">Skin Consultant</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-green-100 text-green-800 text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600"></span>
+                                        Available
+                                    </span>
+</td>
+<td class="px-lg py-4">
+<div class="flex gap-1.5">
+<span class="px-2 py-0.5 bg-primary-fixed text-primary text-[10px] font-bold rounded">TREATMENT</span>
+</div>
+</td>
+<td class="px-lg py-4 text-on-surface-variant italic">09:00 - 18:00</td>
+<td class="px-lg py-4 font-semibold">₹11,000</td>
+<td class="px-lg py-4 text-right">
+<div class="flex flex-col items-end gap-1">
+<span class="text-amber-600 font-bold">4.2 ★</span>
+<div class="w-16 bg-neutral-100 h-1 rounded-full overflow-hidden">
+<div class="bg-amber-500 h-full w-[72%]"></div>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-fdf8f1/50 transition-colors cursor-pointer group">
+<td class="px-lg py-4">
+<div class="flex items-center gap-3 opacity-60">
+<div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500" data-icon="person_off">person_off</span>
+</div>
+<div>
+<p class="font-bold text-indigo-950">Priya Rawat</p>
+<p class="text-xs text-on-surface-variant">Lead Stylist</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                        On Leave
+                                    </span>
+</td>
+<td class="px-lg py-4">
+<div class="flex gap-1.5 opacity-60">
+<span class="px-2 py-0.5 bg-secondary-fixed text-secondary text-[10px] font-bold rounded">STYLING</span>
+</div>
+</td>
+<td class="px-lg py-4 text-on-surface-variant italic">--:--</td>
+<td class="px-lg py-4 font-semibold text-slate-400">₹0</td>
+<td class="px-lg py-4 text-right">
+<div class="flex flex-col items-end gap-1 opacity-60">
+<span class="text-slate-500 font-bold">4.9 ★</span>
+<div class="w-16 bg-neutral-100 h-1 rounded-full overflow-hidden">
+<div class="bg-slate-300 h-full w-[98%]"></div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-lg bg-surface-container-low border-t border-neutral-100 flex items-center justify-between">
+<p class="text-xs text-on-surface-variant">Showing 4 of 24 staff members</p>
+<div class="flex gap-2">
+<button class="p-1 border border-outline-variant rounded hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-1 border border-outline-variant rounded hover:bg-white transition-colors bg-white font-bold text-xs px-2">1</button>
+<button class="p-1 border border-outline-variant rounded hover:bg-white transition-colors text-xs px-2">2</button>
+<button class="p-1 border border-outline-variant rounded hover:bg-white transition-colors text-xs px-2">3</button>
+<button class="p-1 border border-outline-variant rounded hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Card View - Featured Performance Cards -->
+<section class="space-y-gutter">
+<h3 class="font-h3 text-indigo-950 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="award_star">award_star</span>
+                    Top Performers this Month
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Performance Card 1 -->
+<div class="bg-white p-lg rounded-xl shadow-sm border border-neutral-200 group relative">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-amber-400" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Ananya Sharma" class="w-16 h-16 rounded-full object-cover border-4 border-amber-500/20" data-alt="Studio portrait of a confident smiling female professional with warm rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUA4RIftfGkyVHXpl8HCnh70r4-ICssSIlq1lfeKXfDRe_GJNoBW4PYgRwPkGoAvlHHXgmWQGrvb-N_vnyqMEAoLrR5ChY7guXex_ktDPwFx9S63xLAaLJO-daFuGVomj_ZbXUzXLOgN8JfTc0rJ2f3GIgvXfnNNr1imiDmrF0Zz-ffC2z7hBNyQtFaugZW_6r6Ag0IUucmAtMhy2lRrmj8hKUWb6rot63EkRyZNCphmemEhC_qNPlvM6ZjJ4VhpZ2Y92rfNYWd_0k"/>
+<div class="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 border border-neutral-100">
+<div class="bg-green-500 w-3 h-3 rounded-full border-2 border-white"></div>
+</div>
+</div>
+<div>
+<h4 class="font-h3 text-lg text-indigo-950">Ananya Sharma</h4>
+<p class="text-sm text-amber-600 font-bold">142 Appointments</p>
+</div>
+</div>
+<div class="mt-lg grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-md rounded-lg">
+<p class="text-xs text-on-surface-variant font-label-caps mb-1">Feedback</p>
+<p class="text-lg font-bold text-indigo-950">98.2% <span class="text-green-500 text-xs">↑</span></p>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-lg">
+<p class="text-xs text-on-surface-variant font-label-caps mb-1">Efficiency</p>
+<p class="text-lg font-bold text-indigo-950">42m <span class="text-xs text-on-surface-variant font-normal">avg.</span></p>
+</div>
+</div>
+<button class="w-full mt-lg py-2 rounded-lg border-2 border-secondary text-secondary font-button group-hover:bg-secondary group-hover:text-white transition-all">
+                            View Full Profile
+                        </button>
+</div>
+<!-- Performance Card 2 -->
+<div class="bg-white p-lg rounded-xl shadow-sm border border-neutral-200 group relative">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-slate-300" data-icon="verified">verified</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Rohan Gupta" class="w-16 h-16 rounded-full object-cover border-4 border-amber-500/20" data-alt="Modern close-up of a stylish male professional against an architectural background with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD89j3H9p1gWzpp4aq2h5WLhKd0wPKVpUsyosrfLJ1Z65g32gSRHPOXzL2nt5XeCtpKNKaYd9ldOix0uiCztokFfbhHV8yPL5y6pl5cWknI6msfML_mrdcbsWpRHuMIqmVL__Bu6yY3RyIxRZDJdZzF-kngDg7yqqgE966QdaijDtn0EgswnnT-sRZbqElz8zUTqBahnnR5kAAaG2o8NZb9aSAajGWtEFNZjLgBeQPFh4bKMmKVqsjDnuYyysZJ95kj-_Qm8tiyAPX7"/>
+<div class="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 border border-neutral-100">
+<div class="bg-amber-500 w-3 h-3 rounded-full border-2 border-white"></div>
+</div>
+</div>
+<div>
+<h4 class="font-h3 text-lg text-indigo-950">Rohan Gupta</h4>
+<p class="text-sm text-amber-600 font-bold">118 Appointments</p>
+</div>
+</div>
+<div class="mt-lg grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-md rounded-lg">
+<p class="text-xs text-on-surface-variant font-label-caps mb-1">Feedback</p>
+<p class="text-lg font-bold text-indigo-950">94.5% <span class="text-green-500 text-xs">↑</span></p>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-lg">
+<p class="text-xs text-on-surface-variant font-label-caps mb-1">Efficiency</p>
+<p class="text-lg font-bold text-indigo-950">58m <span class="text-xs text-on-surface-variant font-normal">avg.</span></p>
+</div>
+</div>
+<button class="w-full mt-lg py-2 rounded-lg border-2 border-secondary text-secondary font-button group-hover:bg-secondary group-hover:text-white transition-all">
+                            View Full Profile
+                        </button>
+</div>
+<!-- Add Staff Promo Card -->
+<div class="bg-indigo-950 p-lg rounded-xl shadow-xl border border-white/10 flex flex-col items-center justify-center text-center relative overflow-hidden group">
+<!-- Indian inspired background mandala subtle -->
+<span class="material-symbols-outlined absolute text-[240px] opacity-5 -bottom-20 -right-20 text-white" data-icon="all_out">all_out</span>
+<div class="bg-amber-500 w-16 h-16 rounded-full flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="group_add">group_add</span>
+</div>
+<h4 class="text-white font-h3 text-xl mb-2">Grow Your Team</h4>
+<p class="text-slate-400 text-sm mb-6">Need more specialized expertise? Add new staff members to your roster.</p>
+<button class="bg-white text-indigo-950 px-8 py-3 rounded-lg font-button hover:bg-amber-50 transition-colors shadow-lg">
+                            Add New Member
+                        </button>
+</div>
+</div>
+</section>
+</div>
+<!-- Floating Action Button for Staff Management Context -->
+<button class="fixed bottom-margin right-margin bg-amber-500 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" data-icon="bolt">bolt</span>
+</button>
+</main>
+</body></html>

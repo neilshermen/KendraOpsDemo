@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KendraOps - Walk-In Queue</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "surface-container-highest": "#e6e2db",
+                        "surface-container-high": "#ece7e1",
+                        "on-tertiary-fixed-variant": "#8e1214",
+                        "inverse-primary": "#ffb95f",
+                        "surface-bright": "#fef9f2",
+                        "outline-variant": "#d8c3ad",
+                        "tertiary-container": "#ff9389",
+                        "surface-container-low": "#f8f3ec",
+                        "on-background": "#1d1c18",
+                        "surface-dim": "#ded9d3",
+                        "surface": "#fef9f2",
+                        "on-secondary-fixed-variant": "#3e3c8f",
+                        "on-primary-fixed-variant": "#653e00",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#b02d29",
+                        "surface-tint": "#855300",
+                        "secondary": "#5654a8",
+                        "surface-variant": "#e6e2db",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb4ac",
+                        "inverse-on-surface": "#f5f0e9",
+                        "on-primary-container": "#613b00",
+                        "on-primary-fixed": "#2a1700",
+                        "primary-fixed": "#ffddb8",
+                        "on-tertiary-container": "#8a0d12",
+                        "on-secondary-container": "#393689",
+                        "outline": "#867461",
+                        "on-secondary-fixed": "#100563",
+                        "on-primary": "#ffffff",
+                        "background": "#fef9f2",
+                        "surface-container": "#f2ede6",
+                        "on-surface": "#1d1c18",
+                        "on-surface-variant": "#534434",
+                        "secondary-container": "#a7a5ff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdad6",
+                        "primary-container": "#f59e0b",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#ffb95f",
+                        "on-tertiary-fixed": "#410002",
+                        "inverse-surface": "#32302c",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#e2dfff",
+                        "primary": "#855300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin": "32px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "xl": "40px",
+                        "max_width": "1440px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Manrope"],
+                        "body-lg": ["Inter"],
+                        "button": ["Inter"],
+                        "h1": ["Manrope"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "button": ["15px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fef9f2;
+            color: #1d1c18;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-indigo-950 dark:bg-slate-950 shadow-xl flex flex-col h-full py-6 z-50 border-r border-white/10 font-manrope text-sm font-medium">
+<div class="px-6 mb-8">
+<h1 class="text-lg font-bold text-white">KendraOps</h1>
+<p class="text-[10px] uppercase tracking-widest text-amber-500/80">Operations Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors" href="../owner_dashboard_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors" href="../calendar_scheduling_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span>Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-amber-400 bg-white/5 border-l-4 border-amber-500" href="../walk_in_queue_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="reorder">reorder</span>
+<span>Walk-In Queue</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors" href="../customer_booking_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors" href="../staff_management_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span>Staff</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors" href="../inventory_management_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-white/10 hover:text-white transition-colors" href="../analytics_insights_kendraops/code.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<div class="p-4 bg-white/5 rounded-xl border border-white/10">
+<div class="flex items-center gap-3">
+<img class="h-10 w-10 rounded-full border-2 border-amber-500 shadow-sm" data-alt="professional male portrait with friendly expression in business attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOsJOz2hQdU00Y1Y3FbC9dEUTSB4XnYMsMVojA1GTPaJgLPlgfYQINayyS_hKzEbtlx5IDFJmgtSFBuT31QUuuMg_G5rpZ9Gi1si4RuVR6euck8q9YHnfXl2vKJ2kslq6p2EW6sURk2u0-YLeA8vkqVOsfXKOo-bKPQkSFrMRTNICu_ueXRdMSzl7H-6K6k2t5o7zik0mrUQng4jFVz_Z7kQsHr9eEfoifeNyPvlqT_i1dErNQGRw-8cucggLDLaCYlRBiQ4Ak2vsM"/>
+<div>
+<p class="text-white text-xs font-bold">Arjun Mehta</p>
+<p class="text-slate-400 text-[10px]">Store Manager</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar Shell -->
+<header class="flex justify-between items-center h-16 px-6 w-full sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-neutral-200 dark:border-slate-800 shadow-sm font-manrope text-sm font-medium">
+<div class="flex items-center gap-6">
+<h2 class="text-xl font-black text-indigo-950 dark:text-white tracking-tight">KendraOps</h2>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-sm" data-icon="search">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary-container" placeholder="Search queue..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-orange-50 hover:text-amber-600 rounded-full transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-orange-50 hover:text-amber-600 rounded-full transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-orange-50 hover:text-amber-600 rounded-full transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="p-lg md:p-xl space-y-lg">
+<!-- Hero Stats Row (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-white p-lg rounded-xl shadow-sm border border-neutral-200 col-span-1 md:col-span-2 relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-xs">LIVE QUEUE STATUS</p>
+<h3 class="font-h1 text-h1 text-primary">12 <span class="text-h3 font-medium text-on-surface">Customers Waiting</span></h3>
+<div class="mt-md flex gap-sm">
+<span class="px-sm py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-full">Avg. Wait: 18m</span>
+<span class="px-sm py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">3 Staff Active</span>
+</div>
+</div>
+<div class="absolute right-0 bottom-0 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="hourglass_empty">hourglass_empty</span>
+</div>
+</div>
+<div class="bg-indigo-900 p-lg rounded-xl shadow-sm border border-indigo-800 text-white flex flex-col justify-between">
+<div>
+<p class="font-label-caps text-label-caps opacity-70 mb-xs">NEXT IN LINE</p>
+<h3 class="font-h3 text-h3">Priya Sharma</h3>
+<p class="font-body-sm text-body-sm opacity-80 mt-xs">Service: Consultation</p>
+</div>
+<button class="w-full bg-amber-500 hover:bg-amber-600 text-white py-2 rounded-lg font-button text-button transition-colors mt-md">
+                        Assign Now
+                    </button>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-sm border border-neutral-200 flex flex-col justify-center items-center text-center">
+<div class="w-12 h-12 bg-orange-50 text-amber-600 rounded-full flex items-center justify-center mb-sm">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</div>
+<p class="font-h3 text-h3 text-indigo-950">New Walk-In</p>
+<p class="font-body-sm text-body-sm text-slate-500">Quick register guest</p>
+</div>
+</div>
+<!-- Queue Management Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter items-start">
+<!-- Main Queue List -->
+<div class="lg:col-span-2 space-y-md">
+<div class="flex justify-between items-end mb-sm px-1">
+<div>
+<h4 class="font-h3 text-h3 text-indigo-950">Waiting List</h4>
+<p class="text-body-sm text-slate-500">Managing real-time service flow</p>
+</div>
+<div class="flex gap-sm">
+<button class="text-sm font-medium text-amber-600 border border-amber-200 px-3 py-1 rounded-lg bg-amber-50 hover:bg-amber-100">Priority Only</button>
+<button class="text-sm font-medium text-slate-500 border border-slate-200 px-3 py-1 rounded-lg hover:bg-slate-50">Filter</button>
+</div>
+</div>
+<!-- Queue Card 1 -->
+<div class="bg-white rounded-xl shadow-sm border border-neutral-200 p-lg hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center font-bold text-indigo-950">PS</div>
+<div>
+<h5 class="font-bold text-lg text-indigo-950">Priya Sharma <span class="ml-2 text-xs font-normal text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-100">VIP</span></h5>
+<p class="text-body-sm text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="history">history</span> Waiting for 22 mins • Prefers: <span class="font-semibold text-indigo-900">Vikram K.</span>
+</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="text-right">
+<p class="text-xs font-label-caps text-slate-400">EST. START</p>
+<p class="font-bold text-indigo-950">14:15 PM</p>
+</div>
+<button class="bg-primary hover:bg-primary-container text-white px-md py-sm rounded-lg font-button text-button transition-colors">
+                                    Start Service
+                                </button>
+</div>
+</div>
+</div>
+<!-- Queue Card 2 -->
+<div class="bg-white rounded-xl shadow-sm border border-neutral-200 p-lg hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center font-bold text-indigo-950">RV</div>
+<div>
+<h5 class="font-bold text-lg text-indigo-950">Rajesh Varma</h5>
+<p class="text-body-sm text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="history">history</span> Waiting for 15 mins • Prefers: <span class="italic">Any Provider</span>
+</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="text-right">
+<p class="text-xs font-label-caps text-slate-400">EST. START</p>
+<p class="font-bold text-indigo-950">14:25 PM</p>
+</div>
+<button class="border border-indigo-200 text-indigo-900 hover:bg-indigo-50 px-md py-sm rounded-lg font-button text-button transition-colors">
+                                    Assign Staff
+                                </button>
+</div>
+</div>
+</div>
+<!-- Queue Card 3 -->
+<div class="bg-white rounded-xl shadow-sm border border-neutral-200 p-lg hover:shadow-md transition-shadow opacity-75">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center font-bold text-indigo-950">AM</div>
+<div>
+<h5 class="font-bold text-lg text-indigo-950">Ananya Mishra</h5>
+<p class="text-body-sm text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="history">history</span> Waiting for 8 mins • Prefers: <span class="font-semibold text-indigo-900">Sonia R.</span>
+</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="text-right">
+<p class="text-xs font-label-caps text-slate-400">EST. START</p>
+<p class="font-bold text-indigo-950">14:40 PM</p>
+</div>
+<button class="border border-neutral-200 text-slate-400 cursor-not-allowed px-md py-sm rounded-lg font-button text-button">
+                                    Wait Listed
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Rail: Provider Status -->
+<div class="space-y-md">
+<div class="bg-white rounded-xl shadow-sm border border-neutral-200 overflow-hidden">
+<div class="bg-indigo-950 p-md">
+<h4 class="text-white font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-500" data-icon="engineering">engineering</span>
+                                Active Staff
+                            </h4>
+</div>
+<div class="p-md space-y-4">
+<!-- Staff Member 1 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<img class="w-10 h-10 rounded-lg object-cover" data-alt="close-up portrait of professional technician in neat uniform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZVJrtrKER7_Ku4HrptzjXAQyvrD3XTmU6r8_7FeEBYRlqLJ6lIUuSmDYXgZcPem0bILFAr4t81yyv6G3atqaIP7z2qsI4E_Fc6kfw56aEYgHvN6QSxN5Am20jo7aLHwKhzhdXnyD31fmvZEuprjBN6-nl5jnsKeQPEOpV9OMAPpG_rT4tMr74X58Nak9PQtkRfbLG9l34yHGbpha8pwOKOysDSGVuqHS-byh5vx48vS83z7Qp9MyuILaIEAgbzKIgInKcijzf9_am"/>
+<div>
+<p class="text-sm font-bold text-indigo-950">Vikram Kumar</p>
+<p class="text-[10px] text-green-600 font-semibold uppercase flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> Available Now
+                                        </p>
+</div>
+</div>
+<button class="p-1 hover:bg-slate-100 rounded">
+<span class="material-symbols-outlined text-slate-400" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<!-- Staff Member 2 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<img class="w-10 h-10 rounded-lg object-cover" data-alt="professional smiling woman working in a modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcdLy56-uJVIiW8_pef4W2CsB5pr-kVqseej0DydGuUHvY2vxxEjFeRaL5xXfXBuwyr8oUPDHU1hvIrnQjkGETlgv7CQP8zIBnRRcZmiLm3JGZyfW9_IFfVyzG6qfisr6Yu-DL24jdZXDmoGCkQapTX4CBhRKCFhGu81h_bwRzd0WjJHOk6PgOqdaFRLs-Cz6W4iRhqL5Q8bk2sKwPP5IzNALdsEPjAIgkiFwveBgmtvva_E-cdxvnCyOfwOGxq3-tS5oB56go6uOW"/>
+<div>
+<p class="text-sm font-bold text-indigo-950">Sonia Rao</p>
+<p class="text-[10px] text-amber-600 font-semibold uppercase flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span> Busy (12m left)
+                                        </p>
+</div>
+</div>
+<button class="p-1 hover:bg-slate-100 rounded">
+<span class="material-symbols-outlined text-slate-400" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<!-- Staff Member 3 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<img class="w-10 h-10 rounded-lg object-cover" data-alt="young professional man in high-key lighting, headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTlHMsCWNnoamhqVV-K54yI8QddgaYqL2Xl5AeN1WY9WQeCwJBNjfL2Ti0bKo8GS2JSnk4_gIJvuUKT6yaH3nTtuOXFkYJU_T7YrKB3Vv_45S-pxBjJLPrNC2zHkmkcQ1llSKUHBqh_V6z2uTfXmN7-k3SRrSAE45bN2c5jHXFyP5PhFrSVz6hUwjvkbvgxoAd5_IGbbmvuHaQ4c0WWj8E4d7EzCLm5J0Qm3sHDFh_xYlgNSZ2RxmtENV0vNDO-sOl8lQsGmmdHJ6o"/>
+<div>
+<p class="text-sm font-bold text-indigo-950">Deepak Singh</p>
+<p class="text-[10px] text-red-500 font-semibold uppercase flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span> On Break
+                                        </p>
+</div>
+</div>
+<button class="p-1 hover:bg-slate-100 rounded">
+<span class="material-symbols-outlined text-slate-400" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Tools Card -->
+<div class="bg-surface-container p-md rounded-xl border border-outline-variant">
+<h5 class="text-xs font-label-caps text-on-surface-variant mb-sm">QUEUE CONTROLS</h5>
+<div class="grid grid-cols-2 gap-sm">
+<button class="bg-white p-sm rounded-lg border border-neutral-200 text-center hover:border-amber-400 hover:text-amber-600 transition-colors">
+<span class="material-symbols-outlined block mb-1" data-icon="sms">sms</span>
+<span class="text-[10px] font-bold">Broadcast</span>
+</button>
+<button class="bg-white p-sm rounded-lg border border-neutral-200 text-center hover:border-amber-400 hover:text-amber-600 transition-colors">
+<span class="material-symbols-outlined block mb-1" data-icon="pause_circle">pause_circle</span>
+<span class="text-[10px] font-bold">Hold All</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button - Only for Home/Main Queue screens as per mandate -->
+<button class="fixed bottom-margin right-margin w-14 h-14 bg-amber-500 text-white rounded-full shadow-2xl flex items-center justify-center hover:bg-amber-600 transition-all hover:scale-110 z-50">
+<span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+</button>
+</main>
+</body></html>
